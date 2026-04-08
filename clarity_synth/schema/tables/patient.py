@@ -1,0 +1,26 @@
+PATIENT = {
+    "name": "PATIENT",
+    "purpose": "Master patient identity and demographics root",
+    "grain": "One row per patient",
+    "primary_key": ["PAT_ID"],
+    "foreign_keys": [],
+    "columns": [
+        {"name": "PAT_ID",           "type": "VARCHAR(18)",  "nullable": False, "key": "PK", "description": "Unique patient identifier"},
+        {"name": "PAT_MRN_ID",       "type": "VARCHAR(20)",  "nullable": False, "key": "",   "description": "Medical record number"},
+        {"name": "BIRTH_DATE",        "type": "DATE",         "nullable": False, "key": "",   "description": "Date of birth"},
+        {"name": "DEATH_DATE",        "type": "DATE",         "nullable": True,  "key": "",   "description": "Date of death if applicable"},
+        {"name": "SEX_C",             "type": "INTEGER",      "nullable": True,  "key": "",   "description": "Sex category (1=Female, 2=Male, 3=Nonbinary)"},
+        {"name": "FIRST_NAME",        "type": "VARCHAR(100)", "nullable": False, "key": "",   "description": "Patient first name"},
+        {"name": "LAST_NAME",         "type": "VARCHAR(100)", "nullable": False, "key": "",   "description": "Patient last name"},
+        {"name": "LANGUAGE_C",        "type": "INTEGER",      "nullable": True,  "key": "",   "description": "Primary language category"},
+        {"name": "MARITAL_STATUS_C",  "type": "INTEGER",      "nullable": True,  "key": "",   "description": "Marital status category"},
+        {"name": "ZIP",               "type": "VARCHAR(10)",  "nullable": True,  "key": "",   "description": "Zip/postal code"},
+        {"name": "STATE",             "type": "VARCHAR(2)",   "nullable": True,  "key": "",   "description": "State abbreviation"},
+        {"name": "CITY",              "type": "VARCHAR(100)", "nullable": True,  "key": "",   "description": "City"},
+        {"name": "ADDRESS_LINE1",     "type": "VARCHAR(200)", "nullable": True,  "key": "",   "description": "Street address"},
+    ],
+    "generation_hints": {
+        "rows_per": "config.patients",
+        "notes": "Root table — generate first. Every synthetic patient starts here.",
+    },
+}

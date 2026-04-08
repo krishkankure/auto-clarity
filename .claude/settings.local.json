@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm -rf src/)",
+      "Bash(rm -f \"bin/clarity-synth.js\" \"package.json\" \"package-lock.json\" \"vitest.config.js\")",
+      "Bash(rm -f \"tests/unit/schema.test.js\" \"tests/unit/id-registry.test.js\" \"tests/unit/writer.test.js\" \"tests/integration/orchestrator.test.js\")",
+      "Bash(python -c \"from clarity_synth.schema import TABLES, get_all_table_names, get_schema; print\\('Tables:', len\\(get_all_table_names\\(\\)\\)\\); print\\('PATIENT cols:', [c['name'] for c in get_schema\\('PATIENT'\\)['columns']][:3]\\)\")",
+      "Bash(python -c ':*)",
+      "Bash(pip install:*)",
+      "Bash(python -m pytest tests/unit/ -v)",
+      "Bash(python -m pytest tests/integration/ -v)",
+      "Bash(python -m pytest tests/ -v)"
+    ]
+  }
+}
